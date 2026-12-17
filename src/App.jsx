@@ -1,4 +1,5 @@
 import "./App.css";
+import Dashboard from "./Dashboard";
 
 function App() {
   return (
@@ -17,6 +18,7 @@ function App() {
       <main className="welcome">
         <h1>Make Every Gift Special ❤️</h1>
         <p>Plan gifts, manage your budget, and spread holiday joy.</p>
+        <Dashboard />
       </main>
     </div>
   );
