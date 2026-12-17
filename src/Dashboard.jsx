@@ -1,9 +1,32 @@
+import { useState } from "react";
+
 function Dashboard() {
+
+const [budget, setBudget] = useState(5000);
+const [newBudget, setNewBudget] = useState("");
+
   return (
     <section className="dashboard">
       <div className="card budget-card">
         <h3>My Budget 💰</h3>
-        <h2>R5,000</h2>
+        <h2>R{budget}</h2>
+
+        <input
+          type="number"
+          placeholder="Enter your budget"
+          value={newBudget}
+          onChange={(event) => setNewBudget(event.target.value)}
+        />
+
+        <button
+          onClick={() => {
+            setBudget(Number(newBudget));
+            setNewBudget("");
+          }}
+        >
+          Update Budget
+        </button>
+
         <p>Total holiday budget</p>
       </div>
 
