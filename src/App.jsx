@@ -1,5 +1,6 @@
 import "./App.css";
-import Dashboard from "./Dashboard";
+import Dashboard from "./components/Dashboard";
+import People from "./components/People";
 
 function App() {
   return (
@@ -19,6 +20,7 @@ function App() {
         <h1>Make Every Gift Special ❤️</h1>
         <p>Plan gifts, manage your budget, and spread holiday joy.</p>
         <Dashboard />
+        <People />
       </main>
     </div>
   );
