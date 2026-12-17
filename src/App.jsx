@@ -2,9 +2,22 @@ import "./App.css";
 
 function App() {
   return (
-    <div>
-      <h1>Giftly 🎁</h1>
-      <p>Your Holiday Gift Planner</p>
+    <div className="app">
+      <header className="header">
+        <div>
+          <span className="logo">Giftly 🎁</span>
+          <p>Your Holiday Gift Planner</p>
+        </div>
+
+        <div>
+          <span>Happy Holidays! ✨</span>
+        </div>
+      </header>
+
+      <main className="welcome">
+        <h1>Make Every Gift Special ❤️</h1>
+        <p>Plan gifts, manage your budget, and spread holiday joy.</p>
+      </main>
     </div>
   );
 }
