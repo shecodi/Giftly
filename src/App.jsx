@@ -6,6 +6,7 @@ import People from "./components/People";
 function App() {
 
   const [people, setPeople] = useState([]);
+const [gifts, setGifts] = useState([]);
 
   return (
     <div className="app">
