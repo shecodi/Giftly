@@ -1,9 +1,9 @@
 import { useState } from "react";
 
-function Dashboard() {
+function Dashboard({ people }) {
 
-const [budget, setBudget] = useState(5000);
-const [newBudget, setNewBudget] = useState("");
+  const [budget, setBudget] = useState(5000);
+  const [newBudget, setNewBudget] = useState("");
 
   return (
     <section className="dashboard">
@@ -32,13 +32,13 @@ const [newBudget, setNewBudget] = useState("");
 
       <div className="card gifts-card">
         <h3>Gift List 🎁</h3>
-        <h2>0</h2>
+        <h2>{people.length}</h2>
         <p>Gifts planned</p>
       </div>
 
       <div className="card people-card">
         <h3>People ❤️</h3>
-        <h2>0</h2>
+        <h2>{people.length}</h2>
         <p>People on your list</p>
       </div>
     </section>

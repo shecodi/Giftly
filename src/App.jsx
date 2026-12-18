@@ -4,6 +4,9 @@ import Dashboard from "./components/Dashboard";
 import People from "./components/People";
 
 function App() {
+
+  const [people, setPeople] = useState([]);
+
   return (
     <div className="app">
       <header className="header">
@@ -20,8 +23,8 @@ function App() {
       <main className="welcome">
         <h1>Make Every Gift Special ❤️</h1>
         <p>Plan gifts, manage your budget, and spread holiday joy.</p>
-        <Dashboard />
-        <People />
+        <Dashboard people={people} />
+        <People people={people} setPeople={setPeople} />
       </main>
     </div>
   );

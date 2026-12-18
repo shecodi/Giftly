@@ -1,9 +1,9 @@
+
 import { useState } from "react";
 
-function People() {
+function People({ people, setPeople }) {
   const [name, setName] = useState("");
   const [relationship, setRelationship] = useState("");
-  const [people, setPeople] = useState([]);
 
   function addPerson(event) {
     event.preventDefault();
@@ -11,15 +11,22 @@ function People() {
     const newPerson = {
       id: Date.now(),
       name: name,
-      relationship: relationship,
+      relationship: relationship
     };
 
-    setPeople([...people, newPerson]);
+    setPeople((currentPeople) => [...currentPeople, newPerson]);
 
     setName("");
     setRelationship("");
   }
 
+function removePerson(id) {
+  setPeople((currentPeople) =>
+    currentPeople.filter((person) => person.id !== id),
+  );
+}
+
+ 
   return (
     <section className="people-section">
       <h2>My People ❤️</h2>
@@ -48,6 +55,8 @@ function People() {
           <div className="person-card" key={person.id}>
             <h3>{person.name}</h3>
             <p>{person.relationship}</p>
+
+            <button onClick={() => removePerson(person.id)}>Remove</button>
           </div>
         ))}
       </div>
