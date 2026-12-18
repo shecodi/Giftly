@@ -2,6 +2,8 @@ import { useState } from "react";
 import "./App.css";
 import Dashboard from "./components/Dashboard";
 import People from "./components/People";
+import GiftPlanner from "./components/GiftPlanner";
+
 
 function App() {
 
@@ -26,6 +28,7 @@ const [gifts, setGifts] = useState([]);
         <p>Plan gifts, manage your budget, and spread holiday joy.</p>
         <Dashboard people={people} />
         <People people={people} setPeople={setPeople} />
+        <GiftPlanner />
       </main>
     </div>
   );
