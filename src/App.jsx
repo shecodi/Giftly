@@ -28,7 +28,7 @@ const [gifts, setGifts] = useState([]);
         <p>Plan gifts, manage your budget, and spread holiday joy.</p>
         <Dashboard people={people} />
         <People people={people} setPeople={setPeople} />
-        <GiftPlanner />
+        <GiftPlanner people={people} gifts={gifts} setGifts={setGifts} />
       </main>
     </div>
   );
