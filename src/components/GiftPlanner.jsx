@@ -26,6 +26,14 @@ function addGift(event) {
   setSelectedPerson("");
 }
 
+function markAsPurchased(id) {
+  setGifts((currentGifts) =>
+    currentGifts.map((gift) =>
+      gift.id === id ? { ...gift, status: "Purchased" } : gift,
+    ),
+  );
+}
+
 
   return (
     <section className="gift-planner">
@@ -76,6 +84,12 @@ function addGift(event) {
             </p>
             <p>Price: R{gift.price}</p>
             <p>Status: {gift.status}</p>
+
+            {gift.status === "Planned" && (
+              <button onClick={() => markAsPurchased(gift.id)}>
+                Mark as Purchased
+              </button>
+            )}
           </div>
         ))}
         <div className="gift-summary">
