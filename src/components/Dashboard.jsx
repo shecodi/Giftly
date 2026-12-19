@@ -14,6 +14,8 @@ function Dashboard({ people, gifts }) {
 
   const remainingBudget = budget - totalGiftCost;
 
+  const budgetPercentage = budget > 0 ? (totalGiftCost / budget) * 100 : 0;
+
   return (
     <section className="dashboard">
       <div className="card budget-card">
@@ -35,7 +37,8 @@ function Dashboard({ people, gifts }) {
         >
           Update Budget
         </button>
-
+        <br />
+        <br />
         <p>Total holiday budget</p>
         <p>Total Gift Cost: R{totalGiftCost}</p>
         <p>Remaining Budget: R{remainingBudget}</p>
@@ -44,6 +47,17 @@ function Dashboard({ people, gifts }) {
             ⚠️ You have exceeded your holiday budget!
           </p>
         )}
+
+        <div className="budget-progress">
+          <div
+            className="budget-progress-fill"
+            style={{
+              width: `${Math.min(budgetPercentage, 100)}%`,
+            }}
+          ></div>
+        </div>
+
+        <p>{budgetPercentage.toFixed(0)}% of budget allocated</p>
       </div>
 
       <div className="card gifts-card">
