@@ -35,6 +35,11 @@ function markAsPurchased(id) {
 }
 
 
+function removeGift(id) {
+  setGifts((currentGifts) => currentGifts.filter((gift) => gift.id !== id));
+}
+
+
   return (
     <section className="gift-planner">
       <h2>My Gift Planner 🎁</h2>
@@ -90,6 +95,8 @@ function markAsPurchased(id) {
                 Mark as Purchased
               </button>
             )}
+
+            <button onClick={() => removeGift(gift.id)}>Remove Gift</button>
           </div>
         ))}
         <div className="gift-summary">
