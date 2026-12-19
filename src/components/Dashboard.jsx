@@ -1,9 +1,18 @@
 import { useState } from "react";
 
-function Dashboard({ people }) {
+function Dashboard({ people, gifts }) {
 
   const [budget, setBudget] = useState(5000);
   const [newBudget, setNewBudget] = useState("");
+
+  const purchasedGifts = gifts.filter(
+    (gift) => gift.status === "Purchased",
+  ).length;
+
+  const remainingGifts = gifts.length - purchasedGifts;
+  const totalGiftCost = gifts.reduce((total, gift) => total + gift.price, 0);
+
+  const remainingBudget = budget - totalGiftCost;
 
   return (
     <section className="dashboard">
@@ -28,12 +37,22 @@ function Dashboard({ people }) {
         </button>
 
         <p>Total holiday budget</p>
+        <p>Total Gift Cost: R{totalGiftCost}</p>
+        <p>Remaining Budget: R{remainingBudget}</p>
+        {remainingBudget < 0 && (
+          <p className="budget-warning">
+            ⚠️ You have exceeded your holiday budget!
+          </p>
+        )}
       </div>
 
       <div className="card gifts-card">
         <h3>Gift List 🎁</h3>
-        <h2>{people.length}</h2>
-        <p>Gifts planned</p>
+        <h2>{gifts.length}</h2>
+        <p>Total gifts</p>
+
+        <p>Purchased: {purchasedGifts}</p>
+        <p>Still to buy: {remainingGifts}</p>
       </div>
 
       <div className="card people-card">
