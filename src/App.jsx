@@ -1,14 +1,30 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "./App.css";
 import Dashboard from "./components/Dashboard";
 import People from "./components/People";
 import GiftPlanner from "./components/GiftPlanner";
 
-
 function App() {
 
-  const [people, setPeople] = useState([]);
-const [gifts, setGifts] = useState([]);
+  const [people, setPeople] = useState(() => {
+    const savedPeople = localStorage.getItem("giftlyPeople");
+
+    return savedPeople ? JSON.parse(savedPeople) : [];
+  });
+ 
+  const [gifts, setGifts] = useState(() => {
+    const savedGifts = localStorage.getItem("giftlyGifts");
+
+    return savedGifts ? JSON.parse(savedGifts) : [];
+  });
+
+  useEffect(() => {
+    localStorage.setItem("giftlyPeople", JSON.stringify(people));
+  }, [people]);
+
+ useEffect(() => {
+   localStorage.setItem("giftlyGifts", JSON.stringify(gifts));
+ }, [gifts]); 
 
   return (
     <div className="app">

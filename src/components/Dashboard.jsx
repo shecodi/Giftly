@@ -1,10 +1,13 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "./Dashboard.css";
 
-
 function Dashboard({ people, gifts }) {
+ 
+  const [budget, setBudget] = useState(() => {
+    const savedBudget = localStorage.getItem("giftlyBudget");
 
-  const [budget, setBudget] = useState(5000);
+    return savedBudget !== null ? Number(savedBudget) : 5000;
+  });
   const [newBudget, setNewBudget] = useState("");
 
   const purchasedGifts = gifts.filter(
@@ -17,6 +20,20 @@ function Dashboard({ people, gifts }) {
   const remainingBudget = budget - totalGiftCost;
 
   const budgetPercentage = budget > 0 ? (totalGiftCost / budget) * 100 : 0;
+
+  useEffect(() => {
+    localStorage.setItem("giftlyBudget", String(budget));
+  }, [budget]);
+
+  function updateBudget() {
+    if (newBudget.trim() === "" || Number(newBudget) <= 0) {
+      alert("Please enter a valid budget greater than R0.");
+      return;
+    }
+
+    setBudget(Number(newBudget));
+    setNewBudget("");
+  }
 
   return (
     <section className="dashboard">
@@ -31,14 +48,7 @@ function Dashboard({ people, gifts }) {
           onChange={(event) => setNewBudget(event.target.value)}
         />
 
-        <button
-          onClick={() => {
-            setBudget(Number(newBudget));
-            setNewBudget("");
-          }}
-        >
-          Update Budget
-        </button>
+        <button onClick={updateBudget}>Update Budget</button>
         <br />
         <br />
         <p>Total holiday budget</p>
