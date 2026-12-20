@@ -89,4 +89,13 @@
   }
 }
  
- 
+ .people-section .empty-state {
+  text-align: center;
+  background-color: #f8f4ff;
+  color: #7c3aed;
+  padding: 25px;
+  border: 2px dashed #ddd6fe;
+  border-radius: 12px;
+  font-size: 15px;
+  line-height: 1.6;
+}

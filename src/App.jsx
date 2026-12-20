@@ -43,7 +43,11 @@ function App() {
         <h1>Make Every Gift Special ❤️</h1>
         <p>Plan gifts, manage your budget, and spread holiday joy.</p>
         <Dashboard people={people} gifts={gifts} />
-        <People people={people} setPeople={setPeople} />
+       <People
+  people={people}
+  setPeople={setPeople}
+  setGifts={setGifts}
+/>
         <GiftPlanner people={people} gifts={gifts} setGifts={setGifts} />
       </main>
     </div>

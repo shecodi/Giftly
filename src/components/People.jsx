@@ -2,7 +2,7 @@ import { useState } from "react";
 import "./People.css";
 
 
-function People({ people, setPeople }) {
+function People({ people, setPeople, setGifts }) {
   const [name, setName] = useState("");
   const [relationship, setRelationship] = useState("");
 
@@ -27,11 +27,22 @@ function People({ people, setPeople }) {
   }
 
 function removePerson(id) {
+  const confirmed = window.confirm(
+    "Are you sure you want to remove this person and all their gifts?"
+  );
+
+  if (!confirmed) {
+    return;
+  }
+
   setPeople((currentPeople) =>
-    currentPeople.filter((person) => person.id !== id),
+    currentPeople.filter((person) => person.id !== id)
+  );
+
+  setGifts((currentGifts) =>
+    currentGifts.filter((gift) => Number(gift.personId) !== id)
   );
 }
-
  
   return (
     <section className="people-section">
@@ -57,6 +68,12 @@ function removePerson(id) {
       </form>
 
       <div>
+        {people.length === 0 && (
+          <p className="empty-state">
+            🎄 No people added yet. Add someone special to get started!
+          </p>
+        )}
+
         {people.map((person) => (
           <div className="person-card" key={person.id}>
             <h3>{person.name}</h3>
