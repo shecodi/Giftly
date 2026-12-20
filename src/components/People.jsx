@@ -1,5 +1,6 @@
-
 import { useState } from "react";
+import "./People.css";
+
 
 function People({ people, setPeople }) {
   const [name, setName] = useState("");
@@ -7,6 +8,11 @@ function People({ people, setPeople }) {
 
   function addPerson(event) {
     event.preventDefault();
+
+    if (name.trim() === "" || relationship.trim() === "") {
+      alert("Please enter a name and relationship.");
+      return;
+    }
 
     const newPerson = {
       id: Date.now(),

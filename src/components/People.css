@@ -1,0 +1,92 @@
+ /* People Section */
+
+.people-section {
+  margin-top: 50px;
+  padding: 35px;
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.people-section h2 {
+  margin-bottom: 10px;
+  color: #302044;
+}
+
+.people-section > p {
+  color: #888;
+  margin-bottom: 25px;
+}
+
+/* People Form */
+
+.people-section form {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.people-section input {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.people-section input:focus {
+  border-color: #8b5cf6;
+}
+
+.people-section button {
+  padding: 12px 20px;
+  background: #8b5cf6;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.people-section button:hover {
+  background: #7041d6;
+}
+
+/* Person Cards */
+
+.person-card {
+  display: inline-block;
+  background: #f8f4ff;
+  padding: 18px;
+  margin: 10px;
+  border-radius: 12px;
+  min-width: 150px;
+  overflow-wrap: anywhere;
+}
+
+/* Responsive People Section */
+
+@media (max-width: 600px) {
+  .people-section {
+    padding: 20px;
+  }
+
+  .people-section form {
+    flex-direction: column;
+  }
+
+  .people-section input,
+  .people-section button {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .person-card {
+    display: block;
+    margin: 10px 0;
+    min-width: 0;
+  }
+}
+ 
+ 
