@@ -1,0 +1,176 @@
+ .gift-planner {
+  margin-top: 50px;
+  padding: 35px;
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.gift-planner h2 {
+  color: #302044;
+  margin-bottom: 10px;
+}
+
+.gift-planner > p {
+  color: #888;
+  margin-bottom: 25px;
+}
+
+.gift-planner form {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.gift-planner input,
+.gift-planner select {
+  padding: 14px;
+  border: 1px solid #e0d5f5;
+  border-radius: 10px;
+  font-size: 14px;
+  background: #faf8ff;
+  outline: none;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.gift-planner input:focus,
+.gift-planner select:focus {
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 3px #ede9fe;
+}
+
+.gift-planner form button {
+  padding: 14px 24px;
+  background: linear-gradient(135deg, #8b5cf6, #ec4899);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.gift-planner form button:hover {
+  transform: translateY(-3px);
+}
+
+.gift-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 20px;
+}
+
+.gift-card {
+  background: #faf7ff;
+  padding: 25px;
+  border-radius: 16px;
+  border: 1px solid #ede9fe;
+  text-align: left;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow-wrap: anywhere;
+}
+
+.gift-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(139, 92, 246, 0.12);
+}
+
+.gift-card h3 {
+  color: #6d28d9;
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+.gift-card p {
+  font-size: 15px;
+  color: #666;
+  margin: 8px 0;
+}
+
+.gift-card .gift-status {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.gift-status.planned {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.gift-status.purchased {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.purchase-button,
+.remove-gift-button {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.purchase-button {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.purchase-button:hover {
+  background: #bbf7d0;
+}
+
+.remove-gift-button {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.remove-gift-button:hover {
+  background: #fecaca;
+}
+
+.gift-summary {
+  grid-column: 1 / -1;
+  padding: 25px;
+  background: linear-gradient(135deg, #8b5cf6, #ec4899);
+  color: white;
+  border-radius: 15px;
+  text-align: center;
+}
+
+.gift-summary h3 {
+  font-size: 24px;
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .gift-planner {
+    padding: 20px;
+  }
+
+  .gift-planner form {
+    flex-direction: column;
+  }
+
+  .gift-planner input,
+  .gift-planner select,
+  .gift-planner form button {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .gift-summary h3 {
+    font-size: 20px;
+  }
+}

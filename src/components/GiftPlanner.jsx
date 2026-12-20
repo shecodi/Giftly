@@ -1,4 +1,5 @@
 import { useState } from "react";
+import "./GiftPlanner.css";
 
 function GiftPlanner({ people, gifts, setGifts }) {
 
@@ -88,15 +89,24 @@ function removeGift(id) {
               }
             </p>
             <p>Price: R{gift.price}</p>
-            <p>Status: {gift.status}</p>
-
+            <p className={`gift-status ${gift.status.toLowerCase()}`}>
+              {gift.status}
+            </p>
             {gift.status === "Planned" && (
-              <button onClick={() => markAsPurchased(gift.id)}>
+              <button
+                className="purchase-button"
+                onClick={() => markAsPurchased(gift.id)}
+              >
                 Mark as Purchased
               </button>
             )}
 
-            <button onClick={() => removeGift(gift.id)}>Remove Gift</button>
+            <button
+              className="remove-gift-button"
+              onClick={() => removeGift(gift.id)}
+            >
+              Remove Gift
+            </button>
           </div>
         ))}
         <div className="gift-summary">
