@@ -12,6 +12,21 @@ const totalGiftCost = gifts.reduce((total, gift) => total + gift.price, 0);
 function addGift(event) {
   event.preventDefault();
 
+  if (giftName.trim() === "") {
+    alert("Please enter a gift name.");
+    return;
+  }
+
+  if (price.trim() === "" || Number(price) < 0) {
+    alert("Please enter a valid gift price.");
+    return;
+  }
+
+  if (selectedPerson === "") {
+    alert("Please select a person.");
+    return;
+  }
+
   const newGift = {
     id: Date.now(),
     name: giftName,
