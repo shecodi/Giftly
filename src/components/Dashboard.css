@@ -7,10 +7,12 @@
 
 .card {
   padding: 35px 25px;
-  background-color: white;
+  background: rgba(30, 12, 35, 0.88);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 215, 150, 0.25);
   border-radius: 18px;
   text-align: left;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
   transition: transform 0.3s ease;
 }
 
@@ -21,21 +23,22 @@
 .card h3 {
   font-size: 18px;
   margin-bottom: 20px;
+  color: #fff4df;
 }
 
 .card h2 {
   font-size: 32px;
   margin-bottom: 10px;
-  color: #8b5cf6;
+  color: #ffd89b;
 }
 
 .card p {
-  color: #888;
+  color: #e9d5ff;
   font-size: 14px;
 }
 
 .budget-card {
-  border-top: 5px solid #a78bfa;
+  border-top: 5px solid #ffd89b;
 }
 
 .gifts-card {
@@ -43,7 +46,7 @@
 }
 
 .people-card {
-  border-top: 5px solid #86efac;
+  border-top: 5px solid #c4b5fd;
 }
 
 .budget-card input {

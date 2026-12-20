@@ -1,20 +1,23 @@
  .gift-planner {
   margin-top: 50px;
   padding: 35px;
-  background: white;
+  background: rgba(30, 12, 35, 0.88);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 215, 150, 0.25);
   border-radius: 18px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
 }
 
 .gift-planner h2 {
-  color: #302044;
+  color: #ffd89b;
   margin-bottom: 10px;
 }
 
 .gift-planner > p {
-  color: #888;
+  color: #e9d5ff;
   margin-bottom: 25px;
 }
+
 
 .gift-planner form {
   display: flex;
@@ -27,25 +30,35 @@
 .gift-planner input,
 .gift-planner select {
   padding: 14px;
-  border: 1px solid #e0d5f5;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff4df;
+  border: 1px solid rgba(255, 215, 150, 0.4);
   border-radius: 10px;
   font-size: 14px;
-  background: #faf8ff;
   outline: none;
   min-width: 0;
   box-sizing: border-box;
 }
 
+.gift-planner input::placeholder {
+  color: #d8c4e8;
+}
+
 .gift-planner input:focus,
 .gift-planner select:focus {
-  border-color: #8b5cf6;
-  box-shadow: 0 0 0 3px #ede9fe;
+  border-color: #ffd89b;
+  box-shadow: 0 0 0 3px rgba(255, 216, 155, 0.15);
+}
+
+.gift-planner select option {
+  background-color: #1e0c23;
+  color: #fff4df;
 }
 
 .gift-planner form button {
   padding: 14px 24px;
-  background: linear-gradient(135deg, #8b5cf6, #ec4899);
-  color: white;
+  background: linear-gradient(135deg, #ffd89b, #e9a85c);
+  color: #302044;
   border: none;
   border-radius: 10px;
   font-weight: bold;
@@ -64,10 +77,10 @@
 }
 
 .gift-card {
-  background: #faf7ff;
+  background: rgba(255, 255, 255, 0.08);
   padding: 25px;
   border-radius: 16px;
-  border: 1px solid #ede9fe;
+  border: 1px solid rgba(255, 215, 150, 0.25);
   text-align: left;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   overflow-wrap: anywhere;
@@ -75,18 +88,18 @@
 
 .gift-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 8px 20px rgba(139, 92, 246, 0.12);
+  box-shadow: 0 8px 20px rgba(255, 216, 155, 0.15);
 }
 
 .gift-card h3 {
-  color: #6d28d9;
+  color: #ffd89b;
   font-size: 22px;
   margin-bottom: 12px;
 }
 
 .gift-card p {
   font-size: 15px;
-  color: #666;
+  color: #e9d5ff;
   margin: 8px 0;
 }
 
@@ -143,16 +156,30 @@
 .gift-summary {
   grid-column: 1 / -1;
   padding: 25px;
-  background: linear-gradient(135deg, #8b5cf6, #ec4899);
-  color: white;
+  background: linear-gradient(135deg, #ffd89b, #e9a85c);
+  color: #302044;
   border-radius: 15px;
   text-align: center;
+  box-shadow: 0 4px 20px rgba(255, 216, 155, 0.2);
 }
 
 .gift-summary h3 {
   font-size: 24px;
   margin: 0;
 }
+
+.gift-planner .empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  background: rgba(249, 168, 212, 0.08);
+  color: #f9a8d4;
+  padding: 30px;
+  border: 2px dashed rgba(249, 168, 212, 0.4);
+  border-radius: 12px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
 
 @media (max-width: 600px) {
   .gift-planner {

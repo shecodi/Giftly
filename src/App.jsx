@@ -16,6 +16,8 @@ function App() {
  
   const [gifts, setGifts] = useState(() => {
     const savedGifts = localStorage.getItem("giftlyGifts");
+    
+
 
     return savedGifts ? JSON.parse(savedGifts) : [];
   });
