@@ -93,6 +93,12 @@ function removeGift(id) {
       </form>
 
       <div className="gift-list">
+        {gifts.length === 0 && (
+          <p className="empty-state">
+            🎁 No gifts planned yet. Let's make someone's holiday special!
+          </p>
+        )}
+
         {gifts.map((gift) => (
           <div className="gift-card" key={gift.id}>
             <h3>{gift.name}</h3>

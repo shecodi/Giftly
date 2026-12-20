@@ -174,3 +174,15 @@
     font-size: 20px;
   }
 }
+
+.gift-planner .empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  background-color: #fdf2f8;
+  color: #be185d;
+  padding: 30px;
+  border: 2px dashed #f9a8d4;
+  border-radius: 12px;
+  font-size: 15px;
+  line-height: 1.6;
+}
