@@ -36,6 +36,23 @@ function App() {
     localStorage.setItem("giftlyGifts", JSON.stringify(gifts));
   }, [gifts]);
 
+async function toggleBackground() {
+  const video = videoRef.current;
+
+  if (!video) return;
+
+  if (video.paused) {
+    try {
+      await video.play();
+    } catch (error) {
+      console.error("Unable to play background:", error);
+    }
+  } else {
+    video.pause();
+  }
+}
+
+
   return (
     <div className="app">
       <video
@@ -46,6 +63,8 @@ function App() {
         muted
         playsInline
         aria-hidden="true"
+        onPlay={() => setIsPlaying(true)}
+        onPause={() => setIsPlaying(false)}
       >
         <source src={backgroundVideo} type="video/mp4" />
       </video>
@@ -56,8 +75,12 @@ function App() {
           <p>Your Holiday Gift Planner</p>
         </div>
 
-        <div>
+        <div className="header-actions">
           <span>Happy Holidays! ✨</span>
+
+          <button className="background-toggle" onClick={toggleBackground}>
+            {isPlaying ? "⏸ Pause Background" : "▶ Play Background"}
+          </button>
         </div>
       </header>
 
