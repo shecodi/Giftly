@@ -3,6 +3,8 @@ import "./App.css";
 import Dashboard from "./components/Dashboard";
 import People from "./components/People";
 import GiftPlanner from "./components/GiftPlanner";
+import backgroundVideo from "./assets/Background.mp4";
+
 
 function App() {
 
@@ -28,6 +30,17 @@ function App() {
 
   return (
     <div className="app">
+      <video
+        className="background-video"
+        autoPlay
+        loop
+        muted
+        playsInline
+        aria-hidden="true"
+      >
+        <source src={backgroundVideo} type="video/mp4" />
+      </video>
+
       <header className="header">
         <div>
           <span className="logo">Giftly 🎁</span>
@@ -43,11 +56,7 @@ function App() {
         <h1>Make Every Gift Special ❤️</h1>
         <p>Plan gifts, manage your budget, and spread holiday joy.</p>
         <Dashboard people={people} gifts={gifts} />
-       <People
-  people={people}
-  setPeople={setPeople}
-  setGifts={setGifts}
-/>
+        <People people={people} setPeople={setPeople} setGifts={setGifts} />
         <GiftPlanner people={people} gifts={gifts} setGifts={setGifts} />
       </main>
     </div>
