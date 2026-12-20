@@ -7,6 +7,8 @@ const [giftName, setGiftName] = useState("");
 const [price, setPrice] = useState("");
 const [selectedPerson, setSelectedPerson] = useState("");
 const totalGiftCost = gifts.reduce((total, gift) => total + gift.price, 0);
+const [manualLocation, setManualLocation] = useState("");
+
 
 
 function addGift(event) {
@@ -55,11 +57,68 @@ function removeGift(id) {
   setGifts((currentGifts) => currentGifts.filter((gift) => gift.id !== id));
 }
 
+function findNearbyShops(giftName) {
+  if (manualLocation.trim() !== "") {
+    openShopSearch(giftName, manualLocation.trim());
+    return;
+  }
+
+  if (!navigator.geolocation) {
+    alert("Please enter your city or suburb manually.");
+    return;
+  }
+
+  navigator.geolocation.getCurrentPosition(
+    (position) => {
+      const latitude = position.coords.latitude;
+      const longitude = position.coords.longitude;
+
+      openShopSearch(giftName, `${latitude},${longitude}`);
+    },
+    () => {
+      alert("Location unavailable. Please enter your city or suburb manually.");
+    },
+    {
+      timeout: 10000,
+      enableHighAccuracy: false,
+    },
+  );
+}
+
+
+function openShopSearch(giftName, location) {
+  const query = encodeURIComponent(`${giftName} shops near ${location}`);
+
+  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${query}`;
+
+  window.location.assign(mapsUrl);
+}
+
 
   return (
     <section className="gift-planner">
       <h2>My Gift Planner 🎁</h2>
       <p>Plan something special for your loved ones.</p>
+
+      <div className="location-section">
+        <label htmlFor="shopping-location">
+          📍 Your Shopping Location (Optional)
+        </label>
+
+        <input
+          id="shopping-location"
+          type="text"
+          placeholder="Enter your city or suburb"
+          value={manualLocation}
+          onChange={(event) => setManualLocation(event.target.value)}
+        />
+
+        <p>
+          Enter your city or suburb, then click "Find Nearby Shops" on any gift
+          card. Leave this field empty to use your device's location with your
+          permission. Your search location will be shared with Google Maps.
+        </p>
+      </div>
 
       <form onSubmit={addGift}>
         <input
@@ -121,6 +180,13 @@ function removeGift(id) {
                 Mark as Purchased
               </button>
             )}
+
+            <button
+              className="find-shops-button"
+              onClick={() => findNearbyShops(gift.name)}
+            >
+              📍 Find Nearby Shops
+            </button>
 
             <button
               className="remove-gift-button"

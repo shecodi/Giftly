@@ -213,3 +213,54 @@
   font-size: 15px;
   line-height: 1.6;
 }
+
+.find-shops-button {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin-top: 12px;
+  background: linear-gradient(135deg, #ffd89b, #e9a85c);
+  color: #302044;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.find-shops-button:hover {
+  background: #ffe8bd;
+}
+
+.find-shops-button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 4px;
+}
+
+.location-section {
+  background: rgba(255, 216, 155, 0.08);
+  border: 1px solid rgba(255, 216, 155, 0.25);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 25px;
+}
+
+.location-section label {
+  display: block;
+  color: #ffd89b;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.location-section input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.location-section p {
+  color: #e9d5ff;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 10px;
+}
